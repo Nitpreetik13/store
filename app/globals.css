@@ -1,0 +1,59 @@
+@import 'tailwindcss';
+
+@theme {
+  --background-image-gradient-radial: radial-gradient(var(--tw-gradient-stops));
+  --background-image-gradient-conic: conic-gradient(
+    from 180deg at 50% 50%,
+    var(--tw-gradient-stops)
+  );
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+}
+
+html, body, :root {
+  height: 100%;
+}
+@layer base {
+  :root {
+    /* Little Monsters Brand Colors */
+    --lm-primary: #ff6b9d;
+    --lm-primary-soft: #ffe4f1;
+    --lm-accent: #4ecdc4;
+    --lm-accent-soft: #d1f2eb;
+    --lm-bg: #fff7f0;
+    --lm-gradient: linear-gradient(135deg, var(--lm-primary) 0%, var(--lm-accent) 100%);
+  }
+}
+
+@layer components {
+  body {
+    background: linear-gradient(180deg, var(--lm-bg) 0%, white 70%);
+  }
+}
+/* Little Monsters Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-float { animation: float 3s ease-in-out infinite; }
+.animate-slide-up { animation: slide-up 0.8s ease-out; }
